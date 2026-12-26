@@ -21,8 +21,9 @@ def mentor_chat():
     if len(str(data.get("message", ""))) > 500:
         return error("Your question is too long. Please keep it under 500 characters.")
     ctx = student_context(g.user)
-    reply = ask_gemini(message, ctx)
+    reply, ai_status = ask_gemini(message, ctx)
     if reply:
         return jsonify({"success": True, "source": "gemini", "reply": reply})
-    return jsonify({"success": True, "source": "local",
+    source = "local_no_key" if ai_status == "no_key" else "local_fallback"
+    return jsonify({"success": True, "source": source,
                     "reply": local_answer(message, ctx)})

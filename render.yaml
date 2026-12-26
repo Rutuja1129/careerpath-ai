@@ -1,0 +1,16 @@
+# Render var backend deploy karaychi settings.
+# GEMINI_API_KEY fakt Render dashboard madhe takaychi, code madhe kadhich nahi.
+services:
+  - type: web
+    name: careerpath-ai-backend
+    runtime: python
+    rootDir: Backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: FRONTEND_URL
+        value: https://REPLACE-WITH-VERCEL-URL.vercel.app

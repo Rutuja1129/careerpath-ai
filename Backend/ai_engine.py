@@ -13,12 +13,17 @@ from helpers import clean_text
 
 # Gemini la student chi mahiti pathavun top 3 careers magto.
 def recommend_with_gemini(profile, answers, skills, local_matches):
-    """Call Google Gemini if GEMINI_API_KEY is set. Returns None on any
-    problem so the caller can fall back to the local engine."""
+    """Call Google Gemini if GEMINI_API_KEY is set.
+
+    Returns (recommendations, status): status is "gemini" on success,
+    "no_key" when no key is configured, or "failed" when a key is set
+    but the Gemini call did not succeed. The caller falls back to the
+    local engine and can tell the user the real reason.
+    """
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        return None
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+        return None, "no_key"
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     prompt = (
         "You are a career counsellor for an Indian college student. "
         "Use ONLY these careers: " + ", ".join(CAREERS.keys()) + ". "
@@ -58,6 +63,6 @@ def recommend_with_gemini(profile, answers, skills, local_matches):
                 "next_steps": [clean_text(r, 200) for r in item.get("next_steps", []) if clean_text(r)][:4]
                               or CAREERS[career]["roadmap"][:2],
             })
-        return recs[:3] or None
+        return (recs[:3], "gemini") if recs else (None, "failed")
     except Exception:
-        return None  # never crash: caller falls back to local engine
+        return None, "failed"  # never crash: caller falls back to local engine

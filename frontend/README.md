@@ -1,3 +1,12 @@
 # CareerPath AI Frontend
-Backend aadhi chalu kar (Backend folder: pip install -r requirements.txt, python app.py),
-mag ikde: npm install, npm run dev. Full steps varchya README.md madhe ahet.
+
+This folder contains the React and Vite frontend for CareerPath AI.
+
+Start the Python backend first, then run the frontend:
+
+```powershell
+npm install
+npm run dev
+```
+
+See the main [`README.md`](../README.md) in the project root for complete setup instructions, including the Windows npm workaround and optional Gemini API configuration.

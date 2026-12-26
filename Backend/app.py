@@ -32,12 +32,20 @@ from routes_progress import bp as progress_bp
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024  # 1 MB request limit
 
-# Frontend (localhost:5173) la backend sobat bolaychi permission.
-_origins = os.environ.get(
-    "CORS_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174",
-)
-CORS(app, resources={r"/api/*": {"origins": [o.strip() for o in _origins.split(",") if o.strip()]}})
+# Frontend la backend sobat bolaychi permission (CORS).
+# Local: localhost:5173. Live: FRONTEND_URL madhe Vercel cha URL takaycha.
+# CORS_ORIGINS madhe comma ne ajun origins deta yetat.
+_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+]
+_frontend_url = os.environ.get("FRONTEND_URL", "").strip().rstrip("/")
+if _frontend_url:
+    _origins.append(_frontend_url)
+_origins += [o.strip().rstrip("/") for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()]
+CORS(app, resources={r"/api/*": {"origins": _origins}})
 
 # Saglya route files app madhe jodto.
 for blueprint in (basic_bp, auth_bp, profile_bp, career_bp, assessment_bp, progress_bp, learning_bp, mentor_bp):
@@ -69,7 +77,7 @@ init_db()  # Tables nastil tar banavto.
 
 if __name__ == "__main__":
     app.run(
-        host=os.environ.get("HOST", "127.0.0.1"),
+        host=os.environ.get("HOST", "0.0.0.0"),
         port=int(os.environ.get("PORT", "5000")),
         debug=os.environ.get("FLASK_DEBUG", "").lower() in ("1", "true", "yes"),
     )

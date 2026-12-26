@@ -2,7 +2,7 @@
 // Saglya pages api() vapartat. Logic backend (Python) madhe hote,
 // he file fakt data pathavte aani answer gheun yete.
 // Backend API address. Change in frontend/.env if needed (VITE_API_URL).
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
+const API = (import.meta.env.VITE_API_URL || "http://127.0.0.1:5000").replace(/\/$/, "");
 
 export async function api(path, {method = "GET", body, auth = true} = {}) {
   let res;

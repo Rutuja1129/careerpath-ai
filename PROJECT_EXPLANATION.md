@@ -183,8 +183,15 @@ viva preparation sathi.
 2. Backend terminal madhe `python app.py` chya aadhi key set kar:
    PowerShell: `$env:GEMINI_API_KEY="tuzi-key-ikde"` mag `python app.py`
 3. Mag AI recommendation khara Google Gemini model deto.
+   Default model: `gemini-3.5-flash-lite` (halka, free-tier friendly).
 4. Key nasel tar local rule-based logic recommendation deto, website thambat nahi.
-5. Key konala pathvu nako, GitHub var taku nako.
+   Screen var karan spashta dista: key nasel tar "No AI key is set...",
+   key asun Gemini call fail zala tar "AI service could not be reached...".
+5. **Troubleshooting (404 error):** Model che nav chukla kinva to model ata
+   available nasel, tar Gemini API 404 deto aani website local logic var
+   jate. Asha veles backend terminal madhe `python app.py` chya aadhi
+   `$env:GEMINI_MODEL="barobar-model-nav"` set karun backend parat chalu kar.
+6. Key konala pathvu nako, GitHub var taku nako.
 
 ---
 
